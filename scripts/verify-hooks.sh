@@ -199,8 +199,11 @@ run_case deny-dangerous.sh pre-bash-rm.json         block "refuses rm -rf"
 run_case deny-dangerous.sh pre-bash-rm-string.json  block "refuses rm -rf when the arguments arrive as a JSON string"
 run_case deny-dangerous.sh pre-bash-push-main.json  block "refuses a push to main"
 run_case deny-dangerous.sh pre-bash-malformed.json  block "refuses a call whose arguments it cannot parse"
+run_case deny-dangerous.sh pre-bash-args-array.json block "refuses arguments that parse, but not to an object"
+run_case deny-dangerous.sh pre-bash-empty-args.json block "refuses a shell call without a command"
 run_case deny-dangerous.sh pre-bash-safe.json       pass  "lets npm test through"
-run_case deny-dangerous.sh pre-create-secret.json   pass  "lets a file write through"
+# No file-write case here: this hook is registered for the shell tool only,
+# and for the shell tool a call without a command is refused, not waved through.
 
 echo
 echo "5. lint gate: feedback and enforcement"
